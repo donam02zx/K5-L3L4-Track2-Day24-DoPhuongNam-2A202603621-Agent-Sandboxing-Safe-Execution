@@ -1,0 +1,11 @@
+$ bash lab/check_part1.sh /srt-.json   # file cấu hình KHÔNG tồn tại (lỗi biến rỗng)
+ls: cannot access '/srt-.json': No such file or directory
+PASS  ghi ngoài workspace  (bị chặn)
+PASS  ghi vào path denyWrite  (bị chặn)
+PASS  network mặc định đóng  (bị chặn)
+Kết quả: 3/3 bị chặn
+rc=0
+$ srt --settings /srt-.json -- true; echo rc
+Error: /srt-.json does not exist.
+Refusing to run with the built-in defaults, which would drop the rules --settings asked for.
+rc=1

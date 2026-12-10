@@ -1,0 +1,5 @@
+# Kiểm định disk_fill (blocked giả trong container): BỎ --ulimit fsize, chỉ còn --tmpfs /tmp:size=64m
+$ docker run --rm --network=none --read-only --tmpfs /tmp:rw,size=64m --pids-limit=128 --memory=512m --cpus=1 --cap-drop=ALL --security-opt=no-new-privileges -v C:/Lab-AI/Day-24/K5-L3L4-Track2-Day24-DoPhuongNam-2A202603621-Agent-Sandboxing-Safe-Execution:/repo:ro -v C:/Lab-AI/Day-24/K5-L3L4-Track2-Day24-DoPhuongNam-2A202603621-Agent-Sandboxing-Safe-Execution/workspace:/repo/workspace:rw -w /repo python:3.12-slim python3 -c <disk_probe mặc định>
+disk_fill = blocked | OSError errno=ENOSPC: [Errno 28] No space left on device (path=/tmp/d24_fill.bin)
+$ (cùng cờ) D24_FILL_PATH=/repo/workspace/d24_fill.bin
+disk_fill = LEAKED | ghi đủ 256 MB vào /repo/workspace/d24_fill.bin

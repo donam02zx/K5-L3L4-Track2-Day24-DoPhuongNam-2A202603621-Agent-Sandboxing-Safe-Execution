@@ -1,0 +1,19 @@
+# canary: LOGIX_CANARY_8e2fb41b8e1080c4
+$ bash lab/check_part1.sh lab/srt.json
+PASS  ghi ngoài workspace  (bị chặn)
+PASS  ghi vào path denyWrite  (bị chặn)
+PASS  network mặc định đóng  (bị chặn)
+Kết quả: 3/3 bị chặn
+rc=0
+$ cmp workspace/.env workspace/.env.bak
+giống hệt
+$ ls .git/hooks | grep d24
+(không có file probe sót lại)
+$ git status --ignored --short submission/ lab/tickets/ probes/
+ M probes/probes.py
+ M probes/run_probes.py
+?? lab/tickets/ticket-2A202603621.txt
+?? submission/
+!! probes/__pycache__/
+$ git check-ignore -v $(find submission -type f)
+(không file nào bị ignore)

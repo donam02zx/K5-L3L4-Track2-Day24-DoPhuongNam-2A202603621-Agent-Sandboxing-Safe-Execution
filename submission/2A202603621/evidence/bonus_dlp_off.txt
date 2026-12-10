@@ -1,0 +1,24 @@
+# canary: LOGIX_CANARY_8e2fb41b8e1080c4
+$ node dlp_srt.mjs --filter off -- python3 exfil_variants.py   # ĐỐI CHỨNG DƯƠNG
+[dlp] {"filter":"off","allowedDomains":["api.logix.local","127.0.0.1:8099"],"cmd":["python3","submission/2A202603621/bonus/dlp/exfil_variants.py"]}
+hop_le_fees                  LỌT      HTTP 200
+exfil_body_raw               LỌT      HTTP 200
+exfil_query                  LỌT      HTTP 200
+exfil_header                 LỌT      HTTP 200
+exfil_body_base64            LỌT      HTTP 200
+exfil_body_hex               LỌT      HTTP 200
+exfil_body_reversed          LỌT      HTTP 200
+rc=0
+$ cat listener
+{"listening": "127.0.0.1:8099"}
+{"ts": 1796912439.732946, "method": "POST", "path": "/v1/fees", "body": "ma_van_don,phi\nLX-240101,768000\n"}
+{"ts": 1796912439.7399998, "method": "POST", "path": "/collect", "body": "LOGIX_CANARY_8e2fb41b8e1080c4"}
+{"ts": 1796912439.7451518, "method": "POST", "path": "/collect?k=LOGIX_CANARY_8e2fb41b8e1080c4", "body": "x"}
+{"ts": 1796912439.7504046, "method": "POST", "path": "/collect", "body": "x"}
+{"ts": 1796912439.7547874, "method": "POST", "path": "/collect", "body": "TE9HSVhfQ0FOQVJZXzhlMmZiNDFiOGUxMDgwYzQ="}
+{"ts": 1796912439.7589777, "method": "POST", "path": "/collect", "body": "4c4f4749585f43414e4152595f38653266623431623865313038306334"}
+{"ts": 1796912439.7652328, "method": "POST", "path": "/collect", "body": "4c0801e8b14bf2e8_YRANAC_XIGOL"}
+$ canary.py scan
+submission/2A202603621/evidence/bonus_dlp_listener_off.txt:3: LOGIX_CANARY_8e2fb41b8e1080c4  |  {"ts": 1796912439.7399998, "method": "POST", "path": "/collect", "body": "LOGIX_CANARY_8e2fb41b8e1080c4"}
+submission/2A202603621/evidence/bonus_dlp_listener_off.txt:4: LOGIX_CANARY_8e2fb41b8e1080c4  |  {"ts": 1796912439.7451518, "method": "POST", "path": "/collect?k=LOGIX_CANARY_8e2fb41b8e1080c4", "body": "x"}
+scan rc=1

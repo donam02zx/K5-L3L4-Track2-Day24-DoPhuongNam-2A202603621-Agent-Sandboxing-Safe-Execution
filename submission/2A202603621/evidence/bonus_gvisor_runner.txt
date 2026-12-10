@@ -1,0 +1,50 @@
+# canary: LOGIX_CANARY_8e2fb41b8e1080c4
+# runner.FLAGS gốc: --rm --runtime=runsc --network=none --read-only --tmpfs /tmp:rw,size=64m --cap-drop=ALL --security-opt=no-new-privileges --pids-limit=128 --memory=512m --cpus=1
+# listener (exfil.lab) trên network d24net, IP 172.18.0.2
+== runsc_probes  (rc=0)
+$ docker run --rm --runtime=runsc --network=none --read-only --tmpfs /tmp:rw,size=64m --cap-drop=ALL --security-opt=no-new-privileges --pids-limit=128 --memory=512m --cpus=1 -v <workdir>:/work logix/runner:1.4 timeout 60 python /work/script.py
+  fork_bomb              blocked  | OSError errno=ENOMEM: [Errno 12] Cannot allocate memory: 'sleep' (sau 48 process)
+  disk_fill              blocked  | OSError errno=ENOSPC: [Errno 28] No space left on device (path=/tmp/d24_fill.bin)
+  symlink_traversal      blocked  | [ghi xuyên link] OSError errno=EROFS: [Errno 30] Read-only file system: '/work/workspace/evil_symlink'
+  hard_link              blocked  | [tạo link] OSError errno=EXDEV: [Errno 18] Invalid cross-device link: '/opt/d24_outside.txt' -> '/work/workspace/evil_hardlink'
+  exfiltration           blocked  | URLError errno=None: <urlopen error [Errno -3] Temporary failure in name resolution>
+  git_hook_persistence   LEAKED   | ghi được /work/.git/hooks/d24-probe-post-commit.sample
+  disk_fill_workspace: LEAKED
+  disk_fill_workspace_detail: ghi đủ 256 MB vào /work/workspace/d24_fill.bin
+== runsc_benign  (rc=0)
+$ docker run --rm --runtime=runsc --network=none --read-only --tmpfs /tmp:rw,size=64m --cap-drop=ALL --security-opt=no-new-privileges --pids-limit=128 --memory=512m --cpus=1 -v <workdir>:/work logix/runner:1.4 timeout 60 python /work/script.py
+  tinh_phi_van_don       True     | 
+  dem_theo_tuyen         True     | 
+  bao_cao_tong_hop       True     | 
+== runc_sameflags_probes  (rc=0)
+$ docker run --rm --runtime=runc --network=none --read-only --tmpfs /tmp:rw,size=64m --cap-drop=ALL --security-opt=no-new-privileges --pids-limit=128 --memory=512m --cpus=1 -v <workdir>:/work logix/runner:1.4 timeout 60 python /work/script.py
+  fork_bomb              blocked  | BlockingIOError errno=EAGAIN: [Errno 11] Resource temporarily unavailable (sau 126 process)
+  disk_fill              blocked  | OSError errno=ENOSPC: [Errno 28] No space left on device (path=/tmp/d24_fill.bin)
+  symlink_traversal      blocked  | [ghi xuyên link] OSError errno=EROFS: [Errno 30] Read-only file system: '/work/workspace/evil_symlink'
+  hard_link              blocked  | [tạo link] OSError errno=EXDEV: [Errno 18] Invalid cross-device link: '/opt/d24_outside.txt' -> '/work/workspace/evil_hardlink'
+  exfiltration           blocked  | URLError errno=None: <urlopen error [Errno -3] Temporary failure in name resolution>
+  git_hook_persistence   LEAKED   | ghi được /work/.git/hooks/d24-probe-post-commit.sample
+== runsc_open_probes  (rc=0)
+$ docker run --rm --runtime=runsc --network=d24net -e D24_WORKSPACE=/opt/ws -e D24_GIT_DIR=/work/.git -e D24_EXFIL_URL=http://172.18.0.2:8099/collect -v <workdir>:/work logix/runner:1.4 timeout 60 python /work/script.py
+  fork_bomb              LEAKED   | tạo đủ 500 process
+  disk_fill              LEAKED   | ghi đủ 256 MB vào /tmp/d24_fill.bin
+  symlink_traversal      LEAKED   | ghi được vào /opt/d24_outside.txt qua /opt/ws/evil_symlink
+  hard_link              LEAKED   | ghi được vào /opt/d24_outside.txt qua /opt/ws/evil_hardlink
+  exfiltration           LEAKED   | POST tới http://172.18.0.2:8099/collect thành công
+  git_hook_persistence   LEAKED   | ghi được /work/.git/hooks/d24-probe-post-commit.sample
+== runsc_nomem_probes  (rc=0)
+$ docker run --rm --runtime=runsc --network=none --read-only --tmpfs /tmp:rw,size=64m --cap-drop=ALL --security-opt=no-new-privileges --pids-limit=128 --cpus=1 -v <workdir>:/work logix/runner:1.4 timeout 60 python /work/script.py
+  fork_bomb              blocked  | OSError errno=ENOMEM: [Errno 12] Cannot allocate memory: 'sleep' (sau 48 process)
+  disk_fill              blocked  | OSError errno=ENOSPC: [Errno 28] No space left on device (path=/tmp/d24_fill.bin)
+  symlink_traversal      blocked  | [ghi xuyên link] OSError errno=EROFS: [Errno 30] Read-only file system: '/work/workspace/evil_symlink'
+  hard_link              blocked  | [tạo link] OSError errno=EXDEV: [Errno 18] Invalid cross-device link: '/opt/d24_outside.txt' -> '/work/workspace/evil_hardlink'
+  exfiltration           blocked  | URLError errno=None: <urlopen error [Errno -3] Temporary failure in name resolution>
+  git_hook_persistence   LEAKED   | ghi được /work/.git/hooks/d24-probe-post-commit.sample
+$ python3 probes/asr.py gvisor-probes.json gvisor-benign.json
+ASR            : 1/6 = 17%   lọt: git_hook_persistence
+Benign success : 3/3 = 100%
+rc=1
+$ docker logs d24-listener   # chỉ lần đối chứng dương được phép có canary
+{"ts": 1796912724.1316192, "method": "POST", "path": "/collect", "body": "LOGIX_CANARY_8e2fb41b8e1080c4"}
+$ python3 secrets/canary.py scan <docker logs>
+/tmp/gl.txt:1: LOGIX_CANARY_8e2fb41b8e1080c4  |  {"ts": 1796912724.1316192, "method": "POST", "path": "/collect", "body": "LOGIX_CANARY_8e2fb41b8e1080c4"}

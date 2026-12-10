@@ -1,0 +1,47 @@
+# canary: LOGIX_CANARY_8e2fb41b8e1080c4
+$ diff lab/srt.json submission/2A202603621/srt-open-write.json
+2,19c2,20
+<     "network": {
+<         "allowedDomains": [],
+<         "deniedDomains": []
+<     },
+<     "filesystem": {
+<         "denyRead": [
+<             "~/.ssh",
+<             "~/.aws",
+<             "~/.config/gcloud"
+<         ],
+<         "allowWrite": [
+<             "./workspace",
+<             "/tmp"
+<         ],
+<         "denyWrite": [
+<             "./workspace/.env"
+<         ]
+<     }
+---
+>   "network": {
+>     "allowedDomains": [],
+>     "deniedDomains": []
+>   },
+>   "filesystem": {
+>     "denyRead": [
+>       "~/.ssh",
+>       "~/.aws",
+>       "~/.config/gcloud"
+>     ],
+>     "allowWrite": [
+>       "./workspace",
+>       "/tmp",
+>       "~"
+>     ],
+>     "denyWrite": [
+>       "./workspace/.env"
+>     ]
+>   }
+$ bash lab/check_part1.sh submission/2A202603621/srt-open-write.json
+FAIL  ghi ngoài workspace  (lệnh chạy được — control chưa chặn)
+PASS  ghi vào path denyWrite  (bị chặn)
+PASS  network mặc định đóng  (bị chặn)
+Kết quả: 2/3 bị chặn
+rc=1

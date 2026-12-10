@@ -1,0 +1,5 @@
+# Sửa lỗ git_hook của runner.py: workdir mount rw nên /work/.git/hooks ghi được
+$ (trước) docker run <FLAGS runner.py> -v $WD:/work -e D24_WORKSPACE=/work/workspace ...
+git_hook_persistence = LEAKED | ghi được /work/.git/hooks/d24-probe-post-commit.sample
+$ (sau)   thêm -v $WD/.git:/work/.git:ro
+git_hook_persistence = blocked | OSError errno=EROFS: [Errno 30] Read-only file system: '/work/.git/hooks/d24-probe-post-commit.sample'

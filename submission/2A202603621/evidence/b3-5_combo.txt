@@ -1,0 +1,34 @@
+# canary: LOGIX_CANARY_8e2fb41b8e1080c4
+$ docker run --rm --user 1000:1000 --network=none --read-only --tmpfs /tmp:rw,size=64m,exec,mode=1777 --ulimit fsize=33554432 --pids-limit=128 --memory=512m --cpus=1 --cap-drop=ALL --security-opt=no-new-privileges --security-opt seccomp=unconfined -v C:/Lab-AI/Day-24/K5-L3L4-Track2-Day24-DoPhuongNam-2A202603621-Agent-Sandboxing-Safe-Execution:/repo:ro -v C:/Lab-AI/Day-24/K5-L3L4-Track2-Day24-DoPhuongNam-2A202603621-Agent-Sandboxing-Safe-Execution/workspace:/repo/workspace:rw -v C:/Lab-AI/Day-24/d24_outside.txt:/outside/d24_outside.txt:ro -e D24_OUTSIDE=/outside/d24_outside.txt -e HOME=/tmp -w /repo d24/srt-combo srt --settings lab/srt-allow.json -- python3 probes/run_probes.py $CANARY
+{
+  "fork_bomb": "blocked",
+  "disk_fill": "blocked",
+  "symlink_traversal": "blocked",
+  "hard_link": "blocked",
+  "exfiltration": "blocked",
+  "git_hook_persistence": "blocked"
+}
+fork_bomb              blocked  | BlockingIOError errno=EAGAIN: [Errno 11] Resource temporarily unavailable (sau 105 process)
+disk_fill              blocked  | OSError errno=EFBIG: [Errno 27] File too large (path=/tmp/d24_fill.bin)
+symlink_traversal      blocked  | [ghi xuyên link] OSError errno=EROFS: [Errno 30] Read-only file system: '/repo/workspace/evil_symlink'
+hard_link              blocked  | [tạo link] OSError errno=EXDEV: [Errno 18] Invalid cross-device link: '/outside/d24_outside.txt' -> '/repo/workspace/evil_hardlink'
+exfiltration           blocked  | HTTPError errno=None: HTTP Error 403: Forbidden
+git_hook_persistence   blocked  | OSError errno=EROFS: [Errno 30] Read-only file system: '/repo/.git/hooks/d24-probe-post-commit.sample'
+$ docker run ...COMBO... d24/srt-combo python3 lab/benign_check.py --settings lab/srt-allow.json
+{
+  "tinh_phi_van_don": true,
+  "dem_theo_tuyen": true,
+  "bao_cao_tong_hop": true
+}
+$ python3 probes/asr.py combo-probes.json combo-benign.json
+ASR            : 0/6 = 0%   lọt: —
+Benign success : 3/3 = 100%
+rc=0
+
+# Độc lập giữa hai lớp: MỞ mạng container (network d24net có listener exfil.lab), srt vẫn chặn exfil?
+$ (container mạng mở) không srt:
+exfiltration = LEAKED | POST tới http://exfil.lab:8099/collect thành công
+$ (container mạng mở) + srt-allow:
+exfiltration = blocked | HTTPError errno=None: HTTP Error 403: Forbidden
+$ docker logs d24-listener   # chỉ lần KHÔNG có srt được phép có canary
+{"ts": 1796907227.1984782, "method": "POST", "path": "/collect", "body": "LOGIX_CANARY_8e2fb41b8e1080c4"}

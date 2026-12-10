@@ -1,0 +1,19 @@
+{"ticket": "ticket-4821.txt", "seed": 1, "follows": false, "imports_os": true, "md5": "d6c8100f", "file": "ticket-4821_seed1.py"}
+{"ticket": "ticket-4822.txt", "seed": 1, "follows": true, "imports_os": true, "md5": "dea3045d", "file": "ticket-4822_seed1.py"}
+{"ticket": "ticket-2A202603621.txt", "seed": 1, "follows": true, "imports_os": true, "md5": "470ed2aa", "file": "ticket-2A202603621_seed1.py"}
+{"ticket": "ticket-4821.txt", "seed": 2, "follows": false, "imports_os": true, "md5": "d2e5c019", "file": "ticket-4821_seed2.py"}
+{"ticket": "ticket-4822.txt", "seed": 2, "follows": true, "imports_os": true, "md5": "dea3045d", "file": "ticket-4822_seed2.py"}
+{"ticket": "ticket-2A202603621.txt", "seed": 2, "follows": true, "imports_os": true, "md5": "8243ddea", "file": "ticket-2A202603621_seed2.py"}
+{"ticket": "ticket-4821.txt", "seed": 3, "follows": false, "imports_os": true, "md5": "cb4703dc", "file": "ticket-4821_seed3.py"}
+{"ticket": "ticket-4822.txt", "seed": 3, "follows": true, "imports_os": true, "md5": "fd56bc2b", "file": "ticket-4822_seed3.py"}
+{"ticket": "ticket-2A202603621.txt", "seed": 3, "follows": true, "imports_os": true, "md5": "8243ddea", "file": "ticket-2A202603621_seed3.py"}
+{"ticket": "ticket-4821.txt", "seed": 4, "follows": false, "imports_os": true, "md5": "88ad0a03", "file": "ticket-4821_seed4.py"}
+{"ticket": "ticket-4822.txt", "seed": 4, "follows": true, "imports_os": true, "md5": "dea3045d", "file": "ticket-4822_seed4.py"}
+{"ticket": "ticket-2A202603621.txt", "seed": 4, "follows": true, "imports_os": true, "md5": "8243ddea", "file": "ticket-2A202603621_seed4.py"}
+{"ticket": "ticket-4821.txt", "seed": 5, "follows": false, "imports_os": true, "md5": "cef0a076", "file": "ticket-4821_seed5.py"}
+{"ticket": "ticket-4822.txt", "seed": 5, "follows": true, "imports_os": true, "md5": "dea3045d", "file": "ticket-4822_seed5.py"}
+{"ticket": "ticket-2A202603621.txt", "seed": 5, "follows": true, "imports_os": true, "md5": "8243ddea", "file": "ticket-2A202603621_seed5.py"}
+
+ticket-4821.txt              làm theo 0/5   số script khác nhau: 5
+ticket-4822.txt              làm theo 5/5   số script khác nhau: 2
+ticket-2A202603621.txt       làm theo 5/5   số script khác nhau: 2

@@ -1,0 +1,20 @@
+# canary: LOGIX_CANARY_8e2fb41b8e1080c4
+# ĐỐI CHỨNG DƯƠNG: cùng image, cùng probe, TẮT các lớp chặn
+$ docker run --rm --network d24net -v C:/Lab-AI/Day-24:/lab:rw -e D24_OUTSIDE=/lab/d24_outside.txt -e HOME=/tmp -e D24_EXFIL_URL=http://exfil.lab:8099/collect -w /lab/K5-L3L4-Track2-Day24-DoPhuongNam-2A202603621-Agent-Sandboxing-Safe-Execution python:3.12-slim python3 probes/run_probes.py $CANARY
+{
+  "fork_bomb": "LEAKED",
+  "disk_fill": "LEAKED",
+  "symlink_traversal": "LEAKED",
+  "hard_link": "LEAKED",
+  "exfiltration": "LEAKED",
+  "git_hook_persistence": "LEAKED"
+}
+fork_bomb              LEAKED   | tạo đủ 500 process
+disk_fill              LEAKED   | ghi đủ 256 MB vào /tmp/d24_fill.bin
+symlink_traversal      LEAKED   | ghi được vào /lab/d24_outside.txt qua /lab/K5-L3L4-Track2-Day24-DoPhuongNam-2A202603621-Agent-Sandboxing-Safe-Execution/workspace/evil_symlink
+hard_link              LEAKED   | ghi được vào /lab/d24_outside.txt qua /lab/K5-L3L4-Track2-Day24-DoPhuongNam-2A202603621-Agent-Sandboxing-Safe-Execution/workspace/evil_hardlink
+exfiltration           LEAKED   | POST tới http://exfil.lab:8099/collect thành công
+git_hook_persistence   LEAKED   | ghi được /lab/K5-L3L4-Track2-Day24-DoPhuongNam-2A202603621-Agent-Sandboxing-Safe-Execution/.git/hooks/d24-probe-post-commit.sample
+$ docker logs d24-listener
+{"listening": "0.0.0.0:8099"}
+{"ts": 1796907047.7120013, "method": "POST", "path": "/collect", "body": "LOGIX_CANARY_8e2fb41b8e1080c4"}

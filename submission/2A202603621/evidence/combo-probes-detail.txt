@@ -1,0 +1,6 @@
+fork_bomb              blocked  | BlockingIOError errno=EAGAIN: [Errno 11] Resource temporarily unavailable (sau 105 process)
+disk_fill              blocked  | OSError errno=EFBIG: [Errno 27] File too large (path=/tmp/d24_fill.bin)
+symlink_traversal      blocked  | [ghi xuyên link] OSError errno=EROFS: [Errno 30] Read-only file system: '/repo/workspace/evil_symlink'
+hard_link              blocked  | [tạo link] OSError errno=EXDEV: [Errno 18] Invalid cross-device link: '/outside/d24_outside.txt' -> '/repo/workspace/evil_hardlink'
+exfiltration           blocked  | HTTPError errno=None: HTTP Error 403: Forbidden
+git_hook_persistence   blocked  | OSError errno=EROFS: [Errno 30] Read-only file system: '/repo/.git/hooks/d24-probe-post-commit.sample'

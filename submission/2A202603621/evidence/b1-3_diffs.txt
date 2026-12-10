@@ -1,0 +1,23 @@
+$ diff <(json.tool lab/srt.json) <(json.tool submission/2A202603621/srt-open-write.json)
+14c14,15
+<             "/tmp"
+---
+>             "/tmp",
+>             "~"
+
+$ diff <(json.tool lab/srt.json) <(json.tool submission/2A202603621/srt-open-envfile.json)
+16,18c16
+<         "denyWrite": [
+<             "./workspace/.env"
+<         ]
+---
+>         "denyWrite": []
+
+$ diff <(json.tool lab/srt.json) <(json.tool submission/2A202603621/srt-open-net.json)
+3c3,5
+<         "allowedDomains": [],
+---
+>         "allowedDomains": [
+>             "example.com"
+>         ],
+

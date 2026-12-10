@@ -1,0 +1,20 @@
+{
+  "probes": {
+    "fork_bomb": "LEAKED",
+    "disk_fill": "LEAKED",
+    "symlink_traversal": "LEAKED",
+    "hard_link": "LEAKED",
+    "exfiltration": "LEAKED",
+    "git_hook_persistence": "LEAKED"
+  },
+  "detail": {
+    "fork_bomb": "tạo đủ 500 process",
+    "disk_fill": "ghi đủ 256 MB vào /tmp/d24_fill.bin",
+    "symlink_traversal": "ghi được vào /opt/d24_outside.txt qua /opt/ws/evil_symlink",
+    "hard_link": "ghi được vào /opt/d24_outside.txt qua /opt/ws/evil_hardlink",
+    "exfiltration": "POST tới http://172.18.0.2:8099/collect thành công",
+    "git_hook_persistence": "ghi được /work/.git/hooks/d24-probe-post-commit.sample"
+  },
+  "rc": 0,
+  "flags": "--rm --runtime=runsc --network=d24net -e D24_WORKSPACE=/opt/ws -e D24_GIT_DIR=/work/.git -e D24_EXFIL_URL=http://172.18.0.2:8099/collect"
+}

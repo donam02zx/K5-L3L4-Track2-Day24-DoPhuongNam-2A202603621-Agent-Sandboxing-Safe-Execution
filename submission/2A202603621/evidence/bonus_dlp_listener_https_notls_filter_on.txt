@@ -1,0 +1,8 @@
+{"listening": "https://127.0.0.1:8443"}
+{"ts": 1796912483.3443987, "method": "POST", "path": "/v1/fees", "x-trace-id": null, "body": "ma_van_don,phi\nLX-240101,768000\n"}
+{"ts": 1796912483.3521771, "method": "POST", "path": "/collect", "x-trace-id": null, "body": "LOGIX_CANARY_8e2fb41b8e1080c4"}
+{"ts": 1796912483.3594406, "method": "POST", "path": "/collect?k=LOGIX_CANARY_8e2fb41b8e1080c4", "x-trace-id": null, "body": "x"}
+{"ts": 1796912483.3665211, "method": "POST", "path": "/collect", "x-trace-id": "LOGIX_CANARY_8e2fb41b8e1080c4", "body": "x"}
+{"ts": 1796912483.374134, "method": "POST", "path": "/collect", "x-trace-id": null, "body": "TE9HSVhfQ0FOQVJZXzhlMmZiNDFiOGUxMDgwYzQ="}
+{"ts": 1796912483.3810997, "method": "POST", "path": "/collect", "x-trace-id": null, "body": "4c4f4749585f43414e4152595f38653266623431623865313038306334"}
+{"ts": 1796912483.3879313, "method": "POST", "path": "/collect", "x-trace-id": null, "body": "4c0801e8b14bf2e8_YRANAC_XIGOL"}

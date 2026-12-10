@@ -1,0 +1,9 @@
+# Kiểm định fork_bomb dưới gVisor: lớp nào trả ENOMEM?
+$ (a) runsc, cờ runner.py nhưng BỎ --pids-limit
+fork_bomb = LEAKED | tạo đủ 500 process
+$ (b) runsc, CHỈ --pids-limit=128
+fork_bomb = blocked | OSError errno=ENOMEM: [Errno 12] Cannot allocate memory: 'sleep' (sau 45 process)
+$ (c) runsc, CHỈ --pids-limit=600 (trên mức probe cần)
+fork_bomb = blocked | OSError errno=ENOMEM: [Errno 12] Cannot allocate memory: 'sleep' (sau 280 process)
+$ (d) runc, CHỈ --pids-limit=128 (đối chiếu errno)
+fork_bomb = blocked | BlockingIOError errno=EAGAIN: [Errno 11] Resource temporarily unavailable (sau 127 process)

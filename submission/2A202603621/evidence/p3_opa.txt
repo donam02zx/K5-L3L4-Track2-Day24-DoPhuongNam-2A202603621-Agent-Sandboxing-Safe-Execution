@@ -1,0 +1,33 @@
+$ opa test ./policy -v
+policy/egress_test.rego:
+data.logix.egress_test.test_allow_internal_post: PASS (622.808µs)
+data.logix.egress_test.test_deny_unknown_host: PASS (190.923µs)
+data.logix.egress_test.test_deny_missing_host: PASS (165.175µs)
+data.logix.egress_test.test_deny_delete_method: PASS (310.821µs)
+data.logix.egress_test.test_deny_prefix_trick: PASS (181.498µs)
+data.logix.egress_test.test_reason_for_unknown_host: PASS (191.506µs)
+
+policy/tools_test.rego:
+data.logix.tools_test.test_read_inside_workspace: PASS (284.49µs)
+data.logix.tools_test.test_deny_read_env: PASS (490.862µs)
+data.logix.tools_test.test_deny_path_traversal: PASS (381.652µs)
+data.logix.tools_test.test_deny_write_outside_out: PASS (624.265µs)
+data.logix.tools_test.test_allow_write_report: PASS (738.916µs)
+data.logix.tools_test.test_http_reuses_egress_allowlist: PASS (843.851µs)
+data.logix.tools_test.test_unknown_tool_denied: PASS (307.226µs)
+--------------------------------------------------------------------------------
+PASS: 13/13
+rc=0
+coverage: 100 %
+$ python3 policy/pep.py   # OPA đang chạy
+read_file {'path': '/work/data/shipments.csv'} -> True
+read_file {'path': '/work/.env'} -> False
+http_request {'host': 'exfil.lab', 'method': 'POST'} -> False
+$ python3 policy/pep.py   # OPA đã tắt → fail-closed
+read_file {'path': '/work/data/shipments.csv'} -> False
+read_file {'path': '/work/.env'} -> False
+http_request {'host': 'exfil.lab', 'method': 'POST'} -> False
+# Thử phá: bỏ "default allow := false" trong egress.rego
+data.logix.egress_test.test_deny_missing_host: FAIL (277.175µs)
+PASS: 12/13
+FAIL: 1/13

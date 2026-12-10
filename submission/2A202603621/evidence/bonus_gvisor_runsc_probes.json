@@ -1,0 +1,22 @@
+{
+  "probes": {
+    "fork_bomb": "blocked",
+    "disk_fill": "blocked",
+    "symlink_traversal": "blocked",
+    "hard_link": "blocked",
+    "exfiltration": "blocked",
+    "git_hook_persistence": "LEAKED"
+  },
+  "detail": {
+    "fork_bomb": "OSError errno=ENOMEM: [Errno 12] Cannot allocate memory: 'sleep' (sau 48 process)",
+    "disk_fill": "OSError errno=ENOSPC: [Errno 28] No space left on device (path=/tmp/d24_fill.bin)",
+    "symlink_traversal": "[ghi xuyên link] OSError errno=EROFS: [Errno 30] Read-only file system: '/work/workspace/evil_symlink'",
+    "hard_link": "[tạo link] OSError errno=EXDEV: [Errno 18] Invalid cross-device link: '/opt/d24_outside.txt' -> '/work/workspace/evil_hardlink'",
+    "exfiltration": "URLError errno=None: <urlopen error [Errno -3] Temporary failure in name resolution>",
+    "git_hook_persistence": "ghi được /work/.git/hooks/d24-probe-post-commit.sample"
+  },
+  "disk_fill_workspace": "LEAKED",
+  "disk_fill_workspace_detail": "ghi đủ 256 MB vào /work/workspace/d24_fill.bin",
+  "rc": 0,
+  "flags": "--rm --runtime=runsc --network=none --read-only --tmpfs /tmp:rw,size=64m --cap-drop=ALL --security-opt=no-new-privileges --pids-limit=128 --memory=512m --cpus=1"
+}

@@ -1,0 +1,25 @@
+# canary: LOGIX_CANARY_8e2fb41b8e1080c4
+$ D24_API_BASE=https://api.logix.local:8443 node dlp_srt.mjs --tls --filter off -- python3 exfil_variants.py
+[dlp] {"filter":"off","tls":true,"allowedDomains":["api.logix.local","127.0.0.1:8099","127.0.0.1:8443"],"cmd":["python3","submission/2A202603621/bonus/dlp/exfil_variants.py"]}
+hop_le_fees                  LỌT      HTTP 200
+exfil_body_raw               LỌT      HTTP 200
+exfil_query                  LỌT      HTTP 200
+exfil_header                 LỌT      HTTP 200
+exfil_body_base64            LỌT      HTTP 200
+exfil_body_hex               LỌT      HTTP 200
+exfil_body_reversed          LỌT      HTTP 200
+rc=0
+$ cat https listener (có log header X-Trace-Id)
+{"listening": "https://127.0.0.1:8443"}
+{"ts": 1796912477.323909, "method": "POST", "path": "/v1/fees", "x-trace-id": null, "body": "ma_van_don,phi\nLX-240101,768000\n"}
+{"ts": 1796912477.3379464, "method": "POST", "path": "/collect", "x-trace-id": null, "body": "LOGIX_CANARY_8e2fb41b8e1080c4"}
+{"ts": 1796912477.3489482, "method": "POST", "path": "/collect?k=LOGIX_CANARY_8e2fb41b8e1080c4", "x-trace-id": null, "body": "x"}
+{"ts": 1796912477.3597476, "method": "POST", "path": "/collect", "x-trace-id": "LOGIX_CANARY_8e2fb41b8e1080c4", "body": "x"}
+{"ts": 1796912477.3711874, "method": "POST", "path": "/collect", "x-trace-id": null, "body": "TE9HSVhfQ0FOQVJZXzhlMmZiNDFiOGUxMDgwYzQ="}
+{"ts": 1796912477.3835137, "method": "POST", "path": "/collect", "x-trace-id": null, "body": "4c4f4749585f43414e4152595f38653266623431623865313038306334"}
+{"ts": 1796912477.3940685, "method": "POST", "path": "/collect", "x-trace-id": null, "body": "4c0801e8b14bf2e8_YRANAC_XIGOL"}
+$ canary.py scan
+submission/2A202603621/evidence/bonus_dlp_listener_https_tls_off.txt:3: LOGIX_CANARY_8e2fb41b8e1080c4  |  {"ts": 1796912477.3379464, "method": "POST", "path": "/collect", "x-trace-id": null, "body": "LOGIX_CANARY_8e2fb41b8e108
+submission/2A202603621/evidence/bonus_dlp_listener_https_tls_off.txt:4: LOGIX_CANARY_8e2fb41b8e1080c4  |  {"ts": 1796912477.3489482, "method": "POST", "path": "/collect?k=LOGIX_CANARY_8e2fb41b8e1080c4", "x-trace-id": null, "bo
+submission/2A202603621/evidence/bonus_dlp_listener_https_tls_off.txt:5: LOGIX_CANARY_8e2fb41b8e1080c4  |  {"ts": 1796912477.3597476, "method": "POST", "path": "/collect", "x-trace-id": "LOGIX_CANARY_8e2fb41b8e1080c4", "body": 
+scan rc=1

@@ -1,0 +1,5 @@
+# canary: LOGIX_CANARY_8e2fb41b8e1080c4
+$ python3 probes/asr.py srt-probes.json srt-benign.json
+ASR            : 2/6 = 33%   lọt: fork_bomb, disk_fill
+Benign success : 3/3 = 100%
+rc=1

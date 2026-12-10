@@ -1,0 +1,12 @@
+$ python3 probes/asr.py container-probes.json container-benign.json
+ASR            : 0/6 = 0%   lọt: —
+Benign success : 3/3 = 100%
+rc=0
+
+# Kiểm định exfiltration: lỗi là DNS (-3). Nếu kẻ tấn công dùng IP thẳng thì sao? (--network=none)
+http://1.1.1.1/ blocked | URLError <urlopen error [Errno 101] Network is unreachable>
+http://172.17.0.1:8099/collect blocked | URLError <urlopen error [Errno 101] Network is unreachable>
+interfaces: ['lo']
+
+# Residual risk của --ulimit fsize: giới hạn TỪNG file, không giới hạn TỔNG. Ghi 8 file x 30 MB vào workspace:
+ghi được tổng 240 MB -> LEAKED (vượt trần 32 MB/file bằng nhiều file)
